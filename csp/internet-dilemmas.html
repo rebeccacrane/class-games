@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet Dilemmas Project</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f7fa;
+    --text: #1d232b;
+    --muted: #5a6572;
+    --border: #d6dce3;
+    --accent: #2f5f8f;
+    --accent-soft: #e6eef7;
+    --strong: #e8f3ea;
+    --mid: #fbf4e2;
+    --weak: #f8e9e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15191e;
+      --surface: #1e242b;
+      --text: #e4e8ed;
+      --muted: #9aa5b1;
+      --border: #333c46;
+      --accent: #8ab4e0;
+      --accent-soft: #1f2d3c;
+      --strong: #1c2c21;
+      --mid: #2f2a1b;
+      --weak: #31201e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  h2 {
+    font-size: 1.25rem; margin: 40px 0 12px; padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent);
+  }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  p, li { max-width: 72ch; }
+  a { color: var(--accent); }
+  .callout {
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    padding: 12px 16px; border-radius: 4px; margin: 16px 0;
+  }
+  .callout p { margin: 4px 0; }
+  .toolbox {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px;
+  }
+  .card h3 { margin-top: 0; }
+  .card p { margin: 6px 0; }
+  .card .q { font-style: italic; }
+  ul.check { list-style: none; padding-left: 0; }
+  ul.check li { padding-left: 30px; position: relative; margin: 10px 0; }
+  ul.check li::before {
+    content: ""; position: absolute; left: 0; top: 3px; width: 16px; height: 16px;
+    border: 2px solid var(--accent); border-radius: 3px;
+  }
+  .due { font-weight: 600; white-space: nowrap; }
+  .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 999px;
+    padding: 0 8px; margin-left: 6px; vertical-align: 2px; white-space: nowrap;
+  }
+  ol.sources > li { margin: 12px 0; }
+  .src-note { display: block; color: var(--muted); font-size: 0.92rem; }
+  details { margin: 8px 0 20px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--border); padding: 10px; vertical-align: top; text-align: left; }
+  thead th { background: var(--surface); }
+  th.row { background: var(--surface); width: 17%; }
+  th.row span { display: block; font-weight: normal; color: var(--muted); font-size: 0.85rem; }
+  td.s { background: var(--strong); }
+  td.m { background: var(--mid); }
+  td.w { background: var(--weak); }
+  .pts { display: block; margin-top: 8px; font-weight: 600; font-size: 0.85rem; }
+  .concepts td:first-child { font-weight: 600; white-space: nowrap; }
+  .concepts td.dots { text-align: center; width: 9%; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+  .namebar { display: none; }
+  @media print {
+    :root { --bg:#fff; --surface:#f3f3f3; --text:#000; --muted:#444; --border:#999; --accent:#000; --accent-soft:#f3f3f3; --strong:#fff; --mid:#fff; --weak:#fff; }
+    body { font-size: 11pt; }
+    main { max-width: none; padding: 0; }
+    h2 { break-after: avoid; }
+    .table-wrap, table, .card, .callout { break-inside: avoid; }
+    table { min-width: 0; }
+    details > *:not(summary) { display: block !important; }
+    summary { display: none; }
+    a { color: #000; }
+    .namebar { display: flex; gap: 24px; margin-bottom: 12px; }
+    .namebar span { flex: 1; border-bottom: 1px solid #000; padding-bottom: 2px; }
+    footer { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<div class="namebar"><span>Name:</span><span>Date:</span></div>
+
+<h1>Internet Dilemmas Project</h1>
+<p class="sub">AP Computer Science Principles &middot; Unit 2: The Internet &middot; Code.org Lessons 7&ndash;8</p>
+
+<h2>Your role</h2>
+<p>A candidate running for office has hired you as their <strong>Chief Technology Advisor</strong>. Voters keep asking about one of the big Internet issues below, and the candidate needs to take a position. Your job is to research the issue, explain it in plain language (including how the technology works), and recommend what the candidate should say and do about it.</p>
+<p>There's no right answer the rubric is looking for. You can recommend almost anything as long as you understand the technology, take the people affected seriously, and back up your recommendation with evidence.</p>
+<div class="callout">
+  <p><strong>You'll make:</strong> a one-page memo to the candidate. You'll draft it at home, then test it in an in-class advisor briefing on Dec 9 before you turn in the final version.</p>
+</div>
+
+<h2>Timeline</h2>
+<ul class="check">
+  <li><span class="due">Wed, Dec 2 (by 8 pm)</span> &mdash; Fill out the <strong>topic sign-up form</strong> in Teams. Pick a first and second choice. Groups get posted Thursday morning.</li>
+  <li><span class="due">Thu, Dec 3 &ndash; Mon, Dec 7</span> &mdash; Read at least <strong>3 sources</strong> for your topic and fill in the <strong>Source Notes</strong> organizer as you go. At least one source has to explain the technical side.</li>
+  <li><span class="due">Tue, Dec 8</span> &mdash; Turn in your Source Notes in Teams.</li>
+  <li><span class="due">Wed, Dec 9</span> &mdash; Bring your <strong>draft memo</strong> to class (on your computer is fine). We'll do the advisor briefing that morning, and you'll finish with a short exit ticket. Bringing a complete draft is half of your participation grade for the day, which counts double.</li>
+  <li><span class="due">Fri, Dec 11</span> &mdash; Turn in your <strong>final memo</strong>, revised based on what came up in the briefing.</li>
+  <li><span class="due">Anytime this week</span> &mdash; Add <strong>digital divide</strong> to your Unit 2 notebook (definition and an example). Everyone needs this term, even if you pick another topic, because it's on the AP exam.</li>
+</ul>
+
+<h2>Pick a dilemma</h2>
+<p>Read all four before you fill out the sign-up form. Each one asks a different question about who controls the Internet and who gets to use it.</p>
+
+<div class="toolbox">
+  <div class="card">
+    <h3>Net Neutrality</h3>
+    <p>Should Internet service providers (ISPs) have to treat all traffic the same, or should they be allowed to block, slow down, or charge extra to speed up certain websites and apps?</p>
+    <p>The US has gone back and forth on this for 15 years. Today there are no federal rules, some states (including Washington) have their own laws, and a new federal broadband grant program is pressuring states not to enforce them.</p>
+    <p class="q">Core question: Who should decide how traffic moves through an ISP's network?</p>
+  </div>
+  <div class="card">
+    <h3>Internet Censorship</h3>
+    <p>When, if ever, should a government block websites, filter content, or shut off the Internet?</p>
+    <p>Some governments cut connections during protests, elections, or wars. Others, including democracies, block specific sites or apps they consider illegal or dangerous. Each kind of blocking happens at a different layer of the Internet.</p>
+    <p class="q">Core question: Where's the line between protecting people and controlling information?</p>
+  </div>
+  <div class="card">
+    <h3>The Digital Divide</h3>
+    <p>About 1 in 5 US adults don't have home broadband, and about 2.2 billion people worldwide aren't online at all. Income, location, and age all make a difference.</p>
+    <p>The US is spending over $40 billion to connect rural homes, but there's a big debate about whether that money should go to fiber, wireless, or satellite Internet.</p>
+    <p class="q">Core question: Whose job is it to get everyone connected, and what counts as "connected"?</p>
+  </div>
+  <div class="card">
+    <h3>Teen Social Media Bans</h3>
+    <p>Should kids under 16 be kept off social media, and if so, how would anyone check?</p>
+    <p>Australia banned under-16s from major platforms in December 2025, and the UK plans to follow. More than a dozen US states have passed age-check laws, many of them tied up in court. Most US adults support a ban. Many teens get around the rules with VPNs or fake ages.</p>
+    <p class="q">Core question: Can you verify someone's age online without hurting everyone's privacy, and should you?</p>
+  </div>
+</div>
+
+<h2>Step by step</h2>
+
+<h3>1. Sign up for a topic</h3>
+<p>Use the form in Teams. We need about the same number of people on each topic for the briefing, so you might get your second choice.</p>
+
+<h3>2. Read your sources and take notes</h3>
+<p>Open the <strong>Source Notes</strong> organizer from the Teams assignment. Use one section per source. You can use the sources listed below or find your own, but:</p>
+<ul>
+  <li>Use at least <strong>3 sources</strong>.</li>
+  <li>At least <strong>1</strong> has to explain how the technology works.</li>
+  <li>At least <strong>2</strong> have to be from 2025 or later. These issues changed a lot recently, and older articles may describe rules that aren't in effect anymore.</li>
+  <li>Read at least one source you expect to <em>disagree</em> with.</li>
+</ul>
+<div class="callout">
+  <p><strong>Is this source any good?</strong> Before you trust a source, check: When was it published? Who wrote it, and do they have something to gain? Is it news reporting, an explainer, or an opinion/advocacy piece? Does it link to its evidence? Advocacy sources are fine to use. Just say in your notes what side they're on.</p>
+</div>
+
+<h3>3. Draft your memo</h3>
+<p>Open the <strong>Advisor Memo</strong> template from the Teams assignment. It has five short sections. Aim for one page, two at most.</p>
+<ol>
+  <li><strong>The issue:</strong> explain it like the candidate has never heard of it.</li>
+  <li><strong>How the technology works:</strong> what's actually happening to the data? Use at least 3 terms from the concept bank below, correctly.</li>
+  <li><strong>Who's affected:</strong> at least two groups, and how each one gains or loses.</li>
+  <li><strong>My recommendation:</strong> what the candidate should support or do, and why.</li>
+  <li><strong>The strongest argument against it:</strong> the best case the other side would make, and your response.</li>
+</ol>
+<p>List your sources at the bottom with their dates.</p>
+
+<h3>4. Bring your draft to the briefing (Dec 9)</h3>
+<p>In class, you'll meet with the others who picked your topic and put together a short briefing for "the candidate." The other groups will ask you questions, especially about the technology. Be ready to explain what happens to the packets.</p>
+<p>At the end of class, you'll write a short <strong>exit ticket</strong> on your own: explain what happens to the data in your dilemma, using at least two concept bank terms. Everyone writes their own, so make sure you understand the technology yourself, not just your group.</p>
+
+<h2>Sources</h2>
+<p>These are a starting point. Each note tells you what kind of source it is and what angle it takes. Click a topic to open its list.</p>
+
+<details>
+  <summary>Net Neutrality sources</summary>
+  <ol class="sources">
+    <li><a href="https://www.britannica.com/procon/net-neutrality-debate" target="_blank" rel="noopener">Are Net Neutrality Laws Good for Society?</a> &mdash; Britannica ProCon
+      <span class="src-note">Pros and cons side by side, with background. A good first read. Check the dates on the background section, because it isn't all current.</span></li>
+    <li><a href="https://www.ashurstperkinscoie.com/en/insights/why-the-fccs-net-neutrality-rules-were-struck-down/" target="_blank" rel="noopener">Why the FCC's Net Neutrality Rules Were Struck Down</a> &mdash; Ashurst Perkins Coie (law firm), Jan 2025
+      <span class="src-note">Explains the 2025 court decision that ended the federal rules and the history before it. Written for business readers, fairly neutral.</span></li>
+    <li><a href="https://www.theverge.com/report/851629/net-neutrality-fcc-retrospective-2025" target="_blank" rel="noopener">Net neutrality was back, until it wasn't</a> &mdash; The Verge, Dec 31, 2025
+      <span class="src-note">Tech news recap of 2025, including what ISPs have and haven't done since the rules ended. Quotes both advocates and ISPs.</span></li>
+    <li><a href="https://calmatters.org/economy/technology/2026/11/california-takes-broadband-money-despite-net-neutrality-ban/" target="_blank" rel="noopener">California takes broadband money despite net neutrality ban</a> &mdash; CalMatters, Nov 3, 2026
+      <span class="src-note">Very current. A federal broadband grant now requires states to stop enforcing their net neutrality laws against ISPs that take the money. Shows the federal, state, and rural-community positions. (Washington has a net neutrality law too.)</span></li>
+    <li><a href="https://blog.cloudflare.com/a-return-to-us-net-neutrality-rules/" target="_blank" rel="noopener">A return to US net neutrality rules?</a> &mdash; Cloudflare blog, Dec 2023 <span class="tag">Technical</span>
+      <span class="src-note">Explains how ISPs handle traffic, plus throttling and paid prioritization. Older, so skip the policy predictions and use it for the technical side. Cloudflare supports net neutrality.</span></li>
+  </ol>
+</details>
+
+<details>
+  <summary>Internet Censorship sources</summary>
+  <ol class="sources">
+    <li><a href="https://freedomhouse.org/article/new-report-persistent-authoritarian-repression-and-backsliding-democracies-drive-15th" target="_blank" rel="noopener">Freedom on the Net 2025: key findings</a> &mdash; Freedom House, Nov 2025
+      <span class="src-note">Annual rating of Internet freedom in 72 countries, including the US. Freedom House is a pro-democracy advocacy group.</span></li>
+    <li><a href="https://pulse.internetsociety.org/en/blog/tracking-internet-shutdown-20192025/" target="_blank" rel="noopener">Tracking Internet Shutdowns, 2019&ndash;2025</a> &mdash; Internet Society Pulse, Aug 2026
+      <span class="src-note">Data on more than 900 government-ordered shutdowns in 61 countries: where they happen, how long they last, and why (protests, elections, even school exams). The Internet Society is a nonprofit that opposes shutdowns. Their <a href="https://pulse.internetsociety.org/en/shutdowns" target="_blank" rel="noopener">Shutdown Tracker</a> lets you filter the data yourself.</span></li>
+    <li><a href="https://ooni.org/support/ooni-outreach-kit/files/Internet%20Censorship%20Fact%20Sheet%20(Interactive).pdf" target="_blank" rel="noopener">Understanding Internet Censorship (fact sheet)</a> &mdash; OONI <span class="tag">Technical</span>
+      <span class="src-note">Two-page explainer of how blocking actually works: DNS tampering, IP blocking, and more. Then try <a href="https://explorer.ooni.org/" target="_blank" rel="noopener">OONI Explorer</a> to see real measurements from around the world.</span></li>
+    <li><a href="https://www.cloudflare.com/learning/security/what-is-dns-filtering" target="_blank" rel="noopener">What is DNS filtering?</a> &mdash; Cloudflare Learning Center <span class="tag">Technical</span>
+      <span class="src-note">Plain explanation of how blocking works at the DNS level. It's the same method a school, a parent, or a government can use. Then read <a href="https://blog.cloudflare.com/consequences-of-ip-blocking" target="_blank" rel="noopener">The unintended consequences of blocking IP addresses</a> (Cloudflare blog, Dec 2022) for a real example: a court order in Austria meant to block 14 websites made thousands of unrelated sites unreachable for two days. Cloudflare was the company affected, so it argues against IP blocking.</span></li>
+    <li><a href="https://religionunplugged.com/news/2025/9/19/china-tightens-digital-grip-on-religion-with-sweeping-rules-for-clergy" target="_blank" rel="noopener">China Tightens Digital Grip On Clergy With Sweeping New Rules</a> &mdash; Religion Unplugged, Sept 2025
+      <span class="src-note">China's 2025 rules for religious leaders online apply to all five officially recognized religions. Preaching requires a government permit, and clergy can't act as online influencers or livestream services on personal accounts. Religion Unplugged is a nonprofit news site that covers religion. Think about how a government would enforce these rules: through the platforms, not the network.</span></li>
+    <li><a href="https://www.uscirf.gov/resources/china-annual-report-chapters-and-translations" target="_blank" rel="noopener">China chapter, Annual Report</a> &mdash; U.S. Commission on International Religious Freedom (USCIRF), 2026
+      <span class="src-note">Open the most recent China chapter. A bipartisan commission created by Congress reports on how China controls religion, including permits required to post religious content online. <em>Content note: also describes detention and mistreatment of religious leaders.</em></span></li>
+    <li><a href="https://ioda.inetintel.cc.gatech.edu/" target="_blank" rel="noopener">IODA: Internet Outage Detection and Analysis</a> &mdash; Georgia Tech <span class="tag">Tool</span>
+      <span class="src-note">A live dashboard of Internet outages by country. Pick a shutdown from the Internet Society tracker and look at what that country's connectivity did that day.</span></li>
+  </ol>
+  <div class="callout">
+    <p><strong>Go deeper: platform moderation.</strong> Everything above is about <em>governments</em> blocking content. A related question is whether <em>companies</em> like YouTube or Instagram treat some viewpoints unfairly with their own rules. That isn't government censorship, but people often call it that. To see how a platform says it decides, read <a href="https://support.google.com/youtube/answer/13304829?hl=en" target="_blank" rel="noopener">How YouTube reviews content</a>: machine learning flags videos, people review the unclear cases, and users can appeal. That's YouTube describing its own process, so treat it as how the system is supposed to work. For a critic's view, the <a href="https://adflegal.org/resources/vds-report" target="_blank" rel="noopener">Viewpoint Diversity Score</a> from Alliance Defending Freedom, a conservative Christian legal nonprofit, rates 100 big companies on how well they protect free speech and religious liberty. It's an advocacy group, so note that perspective if you use it.</p>
+  </div>
+</details>
+
+<details>
+  <summary>Teen Social Media Bans sources</summary>
+  <ol class="sources">
+    <li><a href="https://www.esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project" target="_blank" rel="noopener">Early insights from eSafety's comprehensive evaluation project</a> &mdash; eSafety Commissioner (Australian government), Jul 31, 2026
+      <span class="src-note">The government agency running Australia's under-16 ban reports what changed in the first three months. Links to the full report. Read it as the government's own case.</span></li>
+    <li><a href="https://findanexpert.unimelb.edu.au/news/148573-early-wins-for-the-social-media-ban--new-survey-claims.-but-the-full-picture-is-far-more-complicated" target="_blank" rel="noopener">Early wins for the social media ban, new survey claims. But the full picture is far more complicated</a> &mdash; The Conversation (University of Melbourne researchers), Mar 2026
+      <span class="src-note">Two adolescent-health researchers look at the early data and explain what it can and can't tell us. Good practice for judging evidence.</span></li>
+    <li><a href="https://www.pewresearch.org/short-reads/2026/07/01/majority-of-americans-support-banning-social-media-for-kids-under-16/" target="_blank" rel="noopener">Majority of Americans support banning social media for kids under 16</a> &mdash; Pew Research Center, Jul 2026
+      <span class="src-note">US survey on bans, age verification, and parental consent, broken down by age, party, and whether people have kids. Nonpartisan.</span></li>
+    <li><a href="https://abc7.com/post/supreme-court-allows-enforcement-mississippi-social-media-age-verification-law/17536668/" target="_blank" rel="noopener">Supreme Court allows enforcement of Mississippi social media age verification law</a> &mdash; Associated Press, Aug 2025
+      <span class="src-note">News on the US legal fight. A tech industry group argues these laws violate free speech, and states argue they protect kids. Shows how many states are involved.</span></li>
+    <li><a href="https://www.malwarebytes.com/blog/news/2025/12/in-2025-age-checks-started-locking-people-out-of-the-internet" target="_blank" rel="noopener">In 2025, age checks started locking people out of the internet</a> &mdash; Malwarebytes, Dec 31, 2025 <span class="tag">Technical</span>
+      <span class="src-note">How age checks actually work (face scans, ID uploads, email-based estimates) and why VPNs get around them. Written by a security company that focuses on privacy risks. <em>Content note: mentions adult websites as one place age checks are required.</em></span></li>
+    <li><a href="https://www.gov.uk/government/publications/online-safety-act-explainer/online-safety-act-explainer" target="_blank" rel="noopener">Online Safety Act: explainer</a> &mdash; UK Government, updated Apr 2025
+      <span class="src-note">The UK government's explanation of why platforms must check ages and protect kids from harmful content. A primary source making the case <em>for</em> these rules. <em>Content note: because the law is mostly about keeping kids away from pornography and other harmful content, those terms come up often. Nothing is graphic.</em></span></li>
+  </ol>
+</details>
+
+<details>
+  <summary>Digital Divide sources</summary>
+  <ol class="sources">
+    <li><a href="https://www.pewresearch.org/short-reads/2026/01/08/internet-use-smartphone-ownership-digital-divides-in-u-s/" target="_blank" rel="noopener">What we know about internet use, smartphone ownership and digital divides in the U.S.</a> &mdash; Pew Research Center, Jan 2026
+      <span class="src-note">Survey data on who does and doesn't have home broadband, broken down by income, age, and more. Nonpartisan research center.</span></li>
+    <li><a href="https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-Facts-and-Figures.aspx" target="_blank" rel="noopener">Facts and Figures 2025</a> &mdash; International Telecommunication Union (UN agency), Nov 2025
+      <span class="src-note">The global picture: who's online, who isn't, and the gaps between rich and poor countries and between cities and rural areas.</span></li>
+    <li><a href="https://www.route-fifty.com/digital-government/2025/06/feds-unveil-critical-reforms-bead-program/405889/" target="_blank" rel="noopener">Feds unveil 'critical reforms' to BEAD program</a> &mdash; Route Fifty, Jun 2025
+      <span class="src-note">News on the 2025 changes to the $42 billion federal rural broadband program, which now funds satellite and wireless as well as fiber. Includes the administration's reasons and critics' concerns.</span></li>
+    <li><a href="https://www.commerce.wa.gov/ntia-approves-washingtons-final-bead-proposal-unlocking-1-billion-investment-for-broadband-expansion-2/" target="_blank" rel="noopener">NTIA approves Washington's final BEAD proposal</a> &mdash; Washington State Dept. of Commerce
+      <span class="src-note">What that federal program means here: about $1 billion to connect homes and businesses in Washington. A government press release, so it presents the plan positively.</span></li>
+    <li><a href="https://broadbandmap.fcc.gov/" target="_blank" rel="noopener">FCC National Broadband Map</a> &mdash; Federal Communications Commission <span class="tag">Technical</span> <span class="tag">Tool</span>
+      <span class="src-note">Type in any address to see which providers serve it, what technology (fiber, cable, wireless, satellite), and what speeds. Try your house, then try a rural town in eastern Washington.</span></li>
+  </ol>
+</details>
+
+<h2>Concept bank</h2>
+<p>Use these Unit 2 terms in your notes and your memo. The dots show which topics each term matters most for (Teen Ban: think about how a site knows where you are and how parents or schools filter traffic), but any term can work for any topic if you can explain the connection.</p>
+<div class="table-wrap concepts">
+<table>
+  <thead>
+    <tr><th>Term</th><th>What it means</th><th class="dots">Net Neut.</th><th class="dots">Censor.</th><th class="dots">Divide</th><th class="dots">Teen Ban</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Internet</td><td>A network of networks connecting billions of devices around the world, all using shared protocols.</td><td class="dots">&#9679;</td><td class="dots">&#9679;</td><td class="dots">&#9679;</td><td class="dots">&#9679;</td></tr>
+    <tr><td>World Wide Web</td><td>A system of linked pages and files that uses the Internet. The Web is one thing that runs <em>on</em> the Internet.</td><td class="dots"></td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots"></td></tr>
+    <tr><td>ISP</td><td>Internet service provider. The company that connects your home or phone to the Internet.</td><td class="dots">&#9679;</td><td class="dots">&#9679;</td><td class="dots">&#9679;</td><td class="dots">&#9679;</td></tr>
+    <tr><td>Bandwidth</td><td>The maximum amount of data that can be sent in a fixed amount of time, usually measured in bits per second.</td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots">&#9679;</td><td class="dots"></td></tr>
+    <tr><td>Packet</td><td>A small chunk of data, with addressing information, that travels across the Internet separately from the other chunks of the same message.</td><td class="dots">&#9679;</td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots"></td></tr>
+    <tr><td>Router</td><td>A device that receives packets and forwards them toward their destination.</td><td class="dots">&#9679;</td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots"></td></tr>
+    <tr><td>Routing</td><td>The process of finding a path from sender to receiver.</td><td class="dots"></td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots"></td></tr>
+    <tr><td>IP address</td><td>The number assigned to a device so other devices can send it data.</td><td class="dots"></td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots">&#9679;</td></tr>
+    <tr><td>Protocol</td><td>An agreed-upon set of rules for how devices send and receive data.</td><td class="dots">&#9679;</td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots">&#9679;</td></tr>
+    <tr><td>TCP / UDP</td><td>Protocols for sending packets. TCP checks that everything arrives and resends missing packets. UDP is faster but doesn't check.</td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots"></td><td class="dots"></td></tr>
+    <tr><td>DNS</td><td>Domain Name System. Translates names like code.org into IP addresses.</td><td class="dots"></td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots">&#9679;</td></tr>
+    <tr><td>HTTP</td><td>The protocol browsers use to request and receive web pages.</td><td class="dots"></td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots"></td></tr>
+    <tr><td>Redundancy</td><td>Including extra paths or components so the system keeps working if one fails.</td><td class="dots"></td><td class="dots">&#9679;</td><td class="dots">&#9679;</td><td class="dots"></td></tr>
+    <tr><td>Fault tolerance</td><td>The ability of a system to keep working when parts of it fail.</td><td class="dots"></td><td class="dots">&#9679;</td><td class="dots">&#9679;</td><td class="dots"></td></tr>
+    <tr><td>Scalability</td><td>The ability of a system to grow to handle more users or data.</td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots">&#9679;</td><td class="dots"></td></tr>
+    <tr><td>VPN</td><td>Virtual private network. Encrypts your traffic and sends it through a server somewhere else, so websites see that server's IP address and location instead of yours. (Not an official Unit 2 term, but you'll see it a lot.)</td><td class="dots"></td><td class="dots">&#9679;</td><td class="dots"></td><td class="dots">&#9679;</td></tr>
+    <tr><td>Digital divide</td><td>Differences in access to computing devices and the Internet based on things like income, location, age, or education.</td><td class="dots"></td><td class="dots"></td><td class="dots">&#9679;</td><td class="dots">&#9679;</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Rubric</h2>
+<p>10 points total. The technology row counts the most because that's the part of this project that shows up on the AP exam. Your Dec 9 exit ticket is worth another 5 points.</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Criteria</th><th>Strong</th><th>Developing</th><th>Beginning</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th class="row">The issue<span>2 pts</span></th>
+      <td class="s">Explains the dilemma clearly enough that someone who's never heard of it would understand. Includes what's happening now.<span class="pts">2</span></td>
+      <td class="m">Explains the dilemma, but parts are vague or out of date.<span class="pts">1</span></td>
+      <td class="w">The explanation is confusing, inaccurate, or missing.<span class="pts">0</span></td>
+    </tr>
+    <tr>
+      <th class="row">How the technology works<span>3 pts</span></th>
+      <td class="s">Accurately explains what happens to the data, using at least 3 concept bank terms correctly. Connects the technology to the dilemma.<span class="pts">3</span></td>
+      <td class="m">Uses 2&ndash;3 terms, with one or two errors, or the connection to the dilemma isn't clear.<span class="pts">2</span></td>
+      <td class="w">Uses terms incorrectly or barely explains the technology.<span class="pts">0&ndash;1</span></td>
+    </tr>
+    <tr>
+      <th class="row">Who's affected<span>2 pts</span></th>
+      <td class="s">Describes at least two groups and how each one gains and/or loses, with specific evidence from sources.<span class="pts">2</span></td>
+      <td class="m">Names two groups, but the impacts are general or one-sided.<span class="pts">1</span></td>
+      <td class="w">Names only one group or describes no real impacts.<span class="pts">0</span></td>
+    </tr>
+    <tr>
+      <th class="row">Recommendation and counterargument<span>2 pts</span></th>
+      <td class="s">Gives a specific recommendation backed by evidence, presents the strongest opposing argument fairly, and responds to it.<span class="pts">2</span></td>
+      <td class="m">Gives a recommendation, but the reasoning or the counterargument is thin.<span class="pts">1</span></td>
+      <td class="w">No clear recommendation, or no counterargument.<span class="pts">0</span></td>
+    </tr>
+    <tr>
+      <th class="row">Sources<span>1 pt</span></th>
+      <td class="s">At least 3 sources, at least 2 from 2025 or later, including a technical source. Each one is listed with its date.<span class="pts">1</span></td>
+      <td class="m">3 sources, but missing dates or a technical source, or mostly older sources.<span class="pts">&frac12;</span></td>
+      <td class="w">Fewer than 3 sources, or sources aren't listed.<span class="pts">0</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="muted">How this project is graded: Source Notes are homework (complete and on time). Dec 9 participation counts double (60 points) and covers bringing a complete draft and taking part in your group's briefing. The exit ticket (5 points) and the final memo (10 points, this rubric) are assessments.</p>
+
+<footer>Adapted from Code.org CS Principles, Unit 2 Lessons 7&ndash;8 (Internet Dilemmas), CC BY-NC-SA 4.0. Sources updated for 2026&ndash;27.</footer>
+
+</main>
+</body>
+</html>
