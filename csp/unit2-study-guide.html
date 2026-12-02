@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 Study Guide: The Internet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --fg:#14212b; --muted:#56656f; --line:#d5dee4;
+  --accent:#1f5fbf; --accent-soft:#e3ecfa;
+  --ok:#17793f; --okbg:#e5f4ea; --bad:#b42318; --badbg:#fbe9e7; --warn:#8a5a00; --warnbg:#fdf3dc;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Work Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161c; --surface:#16212a; --fg:#e4ecf2; --muted:#93a4b1; --line:#26343f;
+  --accent:#7aa8f0; --accent-soft:#1b2b40; --ok:#5fd38d; --okbg:#173325; --bad:#ff8a7a; --badbg:#3a1d1a; --warn:#f0c46a; --warnbg:#33290f; color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;margin:0;padding-inline:16px;padding-block:28px 48px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-weight:700;margin:0;line-height:1.1;font-size:clamp(2rem,6vw,2.6rem)}
+h2{font-family:var(--display);font-weight:700;margin:0;font-size:1.5rem;line-height:1.2}
+h3{font-family:var(--display);font-weight:700;margin:0;font-size:1.1rem}
+p{margin:0}
+a{color:var(--accent)}
+.back{font-family:var(--mono);font-size:.8rem;color:var(--accent);text-decoration:none}
+header{display:flex;flex-direction:column;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+.kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{font-size:.9rem;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px}
+nav.toc a:hover{background:var(--accent-soft)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.callout{background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.term b{font-family:var(--display);font-size:1.05rem}
+.term .ex{color:var(--muted);font-size:.9rem}
+.term .src{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.group-label{font-weight:600;margin-top:6px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:620px){.compare{grid-template-columns:1fr}}
+.compare .card{border-width:2px}
+ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.trap{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.trap div{padding:10px 12px;border-top:1px solid var(--line)}
+.trap .h{font-weight:600;border-top:none;background:var(--bg)}
+.trap .no{color:var(--bad)}
+.trap .yes{color:var(--ok)}
+@media (max-width:620px){.trap{grid-template-columns:1fr}.trap .h:nth-child(2){display:none}}
+svg{width:100%;height:auto;max-width:560px;display:block;margin:0 auto}
+svg .edge{stroke:var(--muted);stroke-width:2}
+svg .cut{stroke:var(--bad);stroke-width:3;stroke-dasharray:7 5}
+svg .node{fill:var(--surface);stroke:var(--fg);stroke-width:1.5}
+svg .end{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+svg text{font-family:var(--body);font-size:16px;font-weight:600;fill:var(--fg);text-anchor:middle;dominant-baseline:central}
+svg .lbl{font-size:12px;font-weight:500;fill:var(--bad)}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;margin:0}
+.q.right{border-color:var(--ok)}
+.q.wrong{border-color:var(--bad)}
+.qnum{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding:0}
+.prompt{font-weight:600}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{background:var(--accent-soft)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt.correct{background:var(--okbg);border-color:var(--ok)}
+.opt.picked-wrong{background:var(--badbg);border-color:var(--bad)}
+.locked .opt{cursor:default}
+.locked .opt:hover{background:transparent}
+.locked .opt.correct:hover{background:var(--okbg)}
+.locked .opt.picked-wrong:hover{background:var(--badbg)}
+.explain{font-size:.95rem;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.explain b.ok{color:var(--ok)} .explain b.no{color:var(--bad)}
+button{font:inherit;font-weight:600;border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg);align-self:flex-start}
+.score{font-family:var(--display);font-weight:700;font-size:1.2rem}
+footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="csp-resources.html">← CSP resources</a>
+    <h1>Unit 2 Study Guide: The Internet</h1>
+    <p class="sub">The Unit 2 assessment is in class on Wednesday, Dec 9. It covers everything from Lessons 1–8. Use this page with your Unit 2 notebook, especially your Vocabulary Canvas pages and the Lesson 8 concept map.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#vocab">Vocabulary</a>
+      <a href="#system">System vs. network</a>
+      <a href="#ideas">Big ideas</a>
+      <a href="#traps">Wrong-answer traps</a>
+      <a href="#cuts">Counting cuts</a>
+      <a href="#divide">Digital divide</a>
+      <a href="#practice">Practice</a>
+    </nav>
+  </header>
+
+  <!-- VOCAB -->
+  <section id="vocab">
+    <span class="kicker">Part 1</span>
+    <h2>Vocabulary</h2>
+    <p>Know each of these well enough to match it to a definition. The gray line tells you where you used it.</p>
+
+    <p class="group-label">Building a network</p>
+    <div class="terms">
+      <div class="term"><b>Computing device</b><span>A machine that can run a program.</span><span class="ex">Laptop, phone, smart thermostat, router.</span><span class="src">Network Builder · L2</span></div>
+      <div class="term"><b>Computing system</b><span>A group of computing devices and programs working together for a common purpose.</span><span class="ex">A school's attendance system: teacher laptops, a server and the attendance app.</span><span class="src">Notebook · L2</span></div>
+      <div class="term"><b>Computing network</b><span>A group of connected computing devices that can send or receive data.</span><span class="ex">Your home Wi-Fi network, or the Internet itself.</span><span class="src">Network Builder · L2</span></div>
+      <div class="term"><b>Path</b><span>The sequence of direct connections a message follows from sender to receiver.</span><span class="ex">Your laptop → home router → ISP router → … → server. Usually many hops, not one direct connection.</span><span class="src">Network Builder · L2</span></div>
+      <div class="term"><b>Bandwidth</b><span>The maximum amount of data that can be sent in a fixed amount of time, measured in bits per second.</span><span class="ex">A 100 Mbps connection carries up to 100 million bits per second.</span><span class="src">Network Builder · L2</span></div>
+    </div>
+
+    <p class="group-label">Addressing and routing</p>
+    <div class="terms">
+      <div class="term"><b>Protocol</b><span>An agreed-upon set of rules for how computers send and receive data.</span><span class="ex">Internet protocols are open: published and free for anyone to use, so any device can join.</span><span class="src">Addressing Challenge · L3</span></div>
+      <div class="term"><b>IP address</b><span>A unique number that identifies a device sending or receiving data on the Internet, like a street address.</span><span class="ex">IPv4 looks like 142.250.69.206. IPv6 is longer, so there are enough for billions of devices.</span><span class="src">Addressing Challenge · L3, Behind the Address Bar · L6</span></div>
+      <div class="term"><b>Router</b><span>A device that reads a message's destination address and passes it along toward that address.</span><span class="ex">Each "hop" in your traceroute was a router.</span><span class="src">Trace the Internet · L4</span></div>
+      <div class="term"><b>Redundancy</b><span>Extra connections, so there is more than one path between devices.</span><span class="ex">Adding a second cable between two parts of a network.</span><span class="src">Network Builder · L2, Trace the Internet · L4</span></div>
+      <div class="term"><b>Fault tolerance</b><span>A network's ability to keep working when some parts fail. Redundancy is what makes it possible.</span><span class="ex">A cable is cut, and messages take another path.</span><span class="src">Network Builder · L2, Trace the Internet · L4</span></div>
+      <div class="term"><b>Scalability</b><span>A system's ability to keep working well as it grows.</span><span class="ex">The Internet's protocols were designed so billions of new devices could join without changing the rules.</span><span class="src">Behind the Address Bar · L6</span></div>
+    </div>
+
+    <p class="group-label">Packets and the Web</p>
+    <div class="terms">
+      <div class="term"><b>Packet</b><span>A small chunk of data that travels across the Internet on its own.</span><span class="ex">A photo is split into many packets, which can take different paths.</span><span class="src">Packet Puzzle · L5</span></div>
+      <div class="term"><b>Metadata (of a packet)</b><span>Information about the packet, not the message itself: where it's from, where it's going, its number and how many packets there are.</span><span class="ex">Used to route packets and reassemble the message.</span><span class="src">Packet Puzzle · L5</span></div>
+      <div class="term"><b>TCP</b><span>Transmission Control Protocol. Numbers the packets, confirms they arrived, asks for missing ones again and puts them in order.</span><span class="ex">Use it when the whole message has to be complete and correct: web pages, email, files.</span><span class="src">Packet Puzzle · L5</span></div>
+      <div class="term"><b>UDP</b><span>User Datagram Protocol. Sends packets quickly with no checking. Some may arrive out of order or not at all.</span><span class="ex">Use it when speed matters more than every packet: live video calls, online games.</span><span class="src">Packet Puzzle · L5</span></div>
+      <div class="term"><b>DNS</b><span>Domain Name System. Looks up the IP address that goes with a domain name.</span><span class="ex">wikipedia.org → its IP address. You did this with nslookup.</span><span class="src">Behind the Address Bar · L6</span></div>
+      <div class="term"><b>HTTP</b><span>HyperText Transfer Protocol. The protocol browsers and servers use to request and send web pages and files.</span><span class="ex">HTTPS is the secure (encrypted) version.</span><span class="src">Behind the Address Bar · L6</span></div>
+      <div class="term"><b>Internet vs. World Wide Web</b><span>The Internet is the network of networks and its protocols. The Web is the pages and files shared over the Internet using HTTP.</span><span class="ex">Email and video calls use the Internet but aren't the Web.</span><span class="src">Behind the Address Bar · L6</span></div>
+      <div class="term"><b>Digital divide</b><span>Unequal access to computing devices and the Internet between different groups of people.</span><span class="ex">See Part 6 below.</span><span class="src">Internet Dilemmas · L7–8</span></div>
+    </div>
+  </section>
+
+  <!-- SYSTEM VS NETWORK -->
+  <section id="system">
+    <span class="kicker">Part 2</span>
+    <h2>Computing system vs. computing network</h2>
+    <p>These two definitions are easy to mix up. Look for the key phrase.</p>
+    <div class="compare">
+      <div class="card" style="border-color:var(--accent)">
+        <h3>Computing system</h3>
+        <p>Devices <b>and programs</b> working together <b>for a common purpose</b>.</p>
+        <p class="sub">Key phrase: <i>"common purpose."</i> Think about what the group is <i>for</i>.</p>
+      </div>
+      <div class="card" style="border-color:var(--ok)">
+        <h3>Computing network</h3>
+        <p>Connected devices that can <b>send or receive data</b>.</p>
+        <p class="sub">Key phrase: <i>"send or receive data."</i> Think about the <i>connections</i>.</p>
+      </div>
+    </div>
+    <p>One more pair to keep straight: a <b>computing device</b> is <i>one</i> machine that runs a program. A <b>path</b> is a route through <i>many</i> devices.</p>
+  </section>
+
+  <!-- BIG IDEAS -->
+  <section id="ideas">
+    <span class="kicker">Part 3</span>
+    <h2>Big ideas to understand</h2>
+    <div class="card">
+      <h3>Protocols are open and shared</h3>
+      <ul>
+        <li>Every device on the Internet follows the same open protocols, no matter who made it. That's why a brand-new phone can send a photo to a laptop in another country right away.</li>
+        <li>The protocols were designed to <b>scale</b>: the same rules work for 10 devices or 10 billion.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Paths, redundancy and fault tolerance</h3>
+      <ul>
+        <li>Two devices on the Internet are almost never connected directly. Data travels a <b>path</b> through a sequence of directly connected devices.</li>
+        <li>Because the Internet has <b>redundancy</b> (many possible paths), routes can change from moment to moment. Data <i>could</i> travel through any device in the network, not just the shortest route.</li>
+        <li>Redundancy makes the network <b>fault tolerant</b> and more <b>reliable</b>. It costs more, because it needs more connections, but companies add it so the network keeps working when something breaks.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Packets</h3>
+      <ul>
+        <li>Data is split into packets. Each packet carries <b>metadata</b> that's used to route it and to reassemble the message.</li>
+        <li>Packets can take different paths, so they <b>may arrive out of order</b>, and some may get lost.</li>
+        <li><b>TCP</b> fixes that: it puts packets back in order and requests missing ones. <b>UDP</b> doesn't check, which makes it faster.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Loading a web page, step by step</h3>
+      <ol class="steps">
+        <li>You type a domain name. <b>DNS</b> looks up its <b>IP address</b>.</li>
+        <li>Your browser sends an <b>HTTP</b> request to that IP address.</li>
+        <li>The server's reply is split into <b>packets</b> and sent with <b>TCP</b>.</li>
+        <li><b>Routers</b> pass each packet along a path toward your IP address.</li>
+        <li>TCP puts the packets back together, and the page appears.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TRAPS -->
+  <section id="traps">
+    <span class="kicker">Part 4</span>
+    <h2>Wrong-answer traps</h2>
+    <p>Multiple-choice questions often include answers that sound reasonable but aren't true. Watch for these.</p>
+    <div class="trap">
+      <div class="h">If an answer says…</div><div class="h">Remember…</div>
+      <div class="no">Protocols are secret, for security</div><div class="yes">Internet protocols are open and shared.</div>
+      <div class="no">Each company makes its own protocol for its devices</div><div class="yes">Every device uses the same protocols. That's how they can all talk.</div>
+      <div class="no">There's a single direct connection between two devices</div><div class="yes">Data travels a path through many directly connected devices.</div>
+      <div class="no">Data will always (or never) go through a certain device</div><div class="yes">Routes can change. With redundancy, data could take many paths.</div>
+      <div class="no">Packets always arrive in the order they were sent</div><div class="yes">They may arrive out of order. TCP reorders them.</div>
+      <div class="no">Either all the packets arrive or none do</div><div class="yes">Some can be lost. TCP asks for the missing ones again.</div>
+      <div class="no">IP addresses tell where a device was made</div><div class="yes">IP addresses identify a device so data can be sent to it.</div>
+      <div class="no">Redundant networks cost less</div><div class="yes">They cost more, but they're more reliable.</div>
+      <div class="no">Fault tolerance = handling growth</div><div class="yes">Fault tolerance is about <i>failures</i>. Scalability is about <i>growth</i>.</div>
+    </div>
+  </section>
+
+  <!-- CUTS -->
+  <section id="cuts">
+    <span class="kicker">Part 5</span>
+    <h2>How to count the minimum number of cuts</h2>
+    <p>A common question shows a network diagram and asks: what is the <b>minimum</b> number of connections that would have to break to stop two devices from communicating?</p>
+    <div class="card">
+      <h3>Worked example: cut off A from H</h3>
+      <svg viewBox="0 0 460 225" role="img" aria-label="Network with devices A through H. A connects to B, C and D. B connects to C, and C to D. B connects to E and D connects to F. E, F and G connect to each other, and H connects to E, F and G. The B to E and D to F connections are marked as the cuts.">
+        <line class="edge" x1="40" y1="112" x2="130" y2="42"/>
+        <line class="edge" x1="40" y1="112" x2="145" y2="112"/>
+        <line class="edge" x1="40" y1="112" x2="130" y2="182"/>
+        <line class="edge" x1="130" y1="42" x2="145" y2="112"/>
+        <line class="edge" x1="145" y1="112" x2="130" y2="182"/>
+        <line class="cut" x1="130" y1="42" x2="315" y2="42"/>
+        <line class="cut" x1="130" y1="182" x2="315" y2="182"/>
+        <line class="edge" x1="315" y1="42" x2="330" y2="112"/>
+        <line class="edge" x1="330" y1="112" x2="315" y2="182"/>
+        <line class="edge" x1="315" y1="42" x2="420" y2="112"/>
+        <line class="edge" x1="330" y1="112" x2="420" y2="112"/>
+        <line class="edge" x1="315" y1="182" x2="420" y2="112"/>
+        <text class="lbl" x="222" y="30">cut 1</text>
+        <text class="lbl" x="222" y="200">cut 2</text>
+        <circle class="end" cx="40" cy="112" r="17"/><text x="40" y="112">A</text>
+        <circle class="node" cx="130" cy="42" r="17"/><text x="130" y="42">B</text>
+        <circle class="node" cx="145" cy="112" r="17"/><text x="145" y="112">C</text>
+        <circle class="node" cx="130" cy="182" r="17"/><text x="130" y="182">D</text>
+        <circle class="node" cx="315" cy="42" r="17"/><text x="315" y="42">E</text>
+        <circle class="node" cx="330" cy="112" r="17"/><text x="330" y="112">G</text>
+        <circle class="node" cx="315" cy="182" r="17"/><text x="315" y="182">F</text>
+        <circle class="end" cx="420" cy="112" r="17"/><text x="420" y="112">H</text>
+      </svg>
+      <ol class="steps">
+        <li><b>Count the connections at each end.</b> A has 3 connections. H has 3. Cutting all of A's would work, so the answer is <i>at most</i> 3.</li>
+        <li><b>Look for a narrow spot in the middle.</b> The left group and the right group are joined by only 2 connections: B–E and D–F. Cutting those 2 also separates A from H.</li>
+        <li><b>Check that fewer won't work.</b> Is there one connection whose loss strands A? No. A can reach H along A–B–E–H or A–D–F–H, and those two paths don't share any connection. So 1 cut isn't enough.</li>
+        <li><b>The answer is the smallest number that works:</b> 2.</li>
+      </ol>
+      <p class="sub">Shortcut: count the separate paths between the two devices that don't share any connection. The minimum number of cuts equals that count.</p>
+    </div>
+  </section>
+
+  <!-- DIGITAL DIVIDE -->
+  <section id="divide">
+    <span class="kicker">Part 6</span>
+    <h2>The digital divide</h2>
+    <p>Everyone needs this one, not just the Internet Dilemmas group that researched it.</p>
+    <div class="card">
+      <h3>What it is</h3>
+      <p>The <b>digital divide</b> is the difference in access to computing devices and the Internet between groups of people. Access means having a device, having a fast, reliable connection, and knowing how to use them.</p>
+    </div>
+    <div class="card">
+      <h3>Who is affected</h3>
+      <p>Access is different across <b>socioeconomic</b>, <b>geographic</b> and <b>demographic</b> characteristics. For example:</p>
+      <ul>
+        <li><b>Income:</b> lower-income households are less likely to have home broadband or a computer.</li>
+        <li><b>Where you live:</b> rural areas often have fewer providers and slower, more expensive service than cities. Some countries have much less access than others.</li>
+        <li><b>Demographics:</b> surveys find differences in access by age, education level, disability, and racial and ethnic group.</li>
+        <li><b>Smartphone-only:</b> some people's only connection is a phone, which makes homework, job applications and forms much harder.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why it matters</h3>
+      <ul>
+        <li>When something is available <b>only online</b> (school assignments, job applications, government forms, health care appointments), people without good access are left out or fall behind.</li>
+        <li>Ask yourself: if a service moved online only, who would have trouble reaching it?</li>
+        <li>Efforts to narrow the divide include public library computers and Wi-Fi, low-cost devices, and government programs that pay to build broadband in rural areas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="practice">
+    <span class="kicker">Part 7</span>
+    <h2>Practice questions</h2>
+    <p>Click an answer to check it. These aren't graded, so try them as many times as you like.</p>
+    <div id="quiz" style="display:flex;flex-direction:column;gap:14px"></div>
+    <p class="score" id="score"></p>
+    <button id="reset">Start over</button>
+  </section>
+
+  <footer>Unit 2 · The Internet. Activities: Network Builder, Addressing Challenge, Trace the Internet, Packet Puzzle, Behind the Address Bar, Internet Dilemmas. All are on the <a href="csp-resources.html">CSP resources page</a>.</footer>
+</div>
+
+<script>
+const PRACTICE_SVG = `<svg style="max-width:400px" viewBox="0 0 360 180" role="img" aria-label="Network: J connects to K and L. K connects to L. K and L both connect to M. M connects to N.">
+  <line class="edge" x1="40" y1="90" x2="120" y2="30"/>
+  <line class="edge" x1="40" y1="90" x2="120" y2="150"/>
+  <line class="edge" x1="120" y1="30" x2="120" y2="150"/>
+  <line class="edge" x1="120" y1="30" x2="215" y2="90"/>
+  <line class="edge" x1="120" y1="150" x2="215" y2="90"/>
+  <line class="edge" x1="215" y1="90" x2="320" y2="90"/>
+  <circle class="end" cx="40" cy="90" r="17"/><text x="40" y="90">J</text>
+  <circle class="node" cx="120" cy="30" r="17"/><text x="120" y="30">K</text>
+  <circle class="node" cx="120" cy="150" r="17"/><text x="120" y="150">L</text>
+  <circle class="node" cx="215" cy="90" r="17"/><text x="215" y="90">M</text>
+  <circle class="end" cx="320" cy="90" r="17"/><text x="320" y="90">N</text>
+</svg>`;
+
+const QUESTIONS = [
+  { prompt: "Which term best describes a smart thermostat that runs a program to control a home's heating?",
+    options: ["Computing device", "Computing network", "Path", "Protocol"], answer: 0,
+    explain: "It's one machine that runs a program, so it's a computing device. A network is a group of connected devices, and a path is a route through several of them." },
+  { prompt: "In this network, each line is a direct connection. What is the minimum number of connections that would have to break to stop J from communicating with N?",
+    svg: true, options: ["1", "2", "3", "4"], answer: 0,
+    explain: "N has only one connection, M–N. If it breaks, N is cut off from everything. J has 2 connections, but the narrow spot is next to N. Always check both ends." },
+  { prompt: "Why can a laptop made by one company load a web page from a server built by a completely different company?",
+    options: ["The laptop company pays the server company for permission",
+              "Both devices follow the same open Internet protocols",
+              "The server translates the laptop's private protocol",
+              "They are connected by a single direct cable"], answer: 1,
+    explain: "Internet protocols are open and shared, so any device that follows them can communicate with any other, no matter who made it." },
+  { prompt: "A storm damages an undersea cable, but traffic between the two continents keeps flowing over other cables. This best shows which idea?",
+    options: ["Scalability", "Bandwidth", "Fault tolerance", "Metadata"], answer: 2,
+    explain: "Redundant cables let the network keep working when one fails. That's fault tolerance. Scalability is about growth, not failures." },
+  { prompt: "A file is sent as 40 packets using TCP. Packets arrive out of order, and packet 17 never arrives. What happens?",
+    options: ["The receiver throws away the whole file",
+              "The file opens with a gap where packet 17 should be",
+              "The receiver puts the packets in order and packet 17 is sent again",
+              "The server resends all 40 packets in order"], answer: 2,
+    explain: "TCP uses each packet's number (metadata) to put them back in order and requests any that are missing. Only the missing packet needs to be resent." },
+  { prompt: "Which protocol turns a domain name like wikipedia.org into an IP address?",
+    options: ["HTTP", "DNS", "TCP", "UDP"], answer: 1,
+    explain: "DNS is the Internet's address lookup. Then HTTP is used to request the page from that IP address." },
+  { prompt: "A live video call keeps going smoothly even though a few packets are lost along the way. Which protocol is it most likely using, and why?",
+    options: ["UDP, because speed matters more than getting every packet",
+              "TCP, because it guarantees every packet arrives",
+              "HTTP, because video is part of the World Wide Web",
+              "DNS, because the call needs an IP address"], answer: 0,
+    explain: "UDP skips the checking and re-requesting, so it's faster. A few missing packets in a live call just make a tiny glitch, which is better than the call freezing while it waits." },
+  { prompt: "A town closes its library computer lab and moves all job applications online only. Which concern does this raise?",
+    options: ["Packets from the application site may arrive out of order",
+              "The town's network will no longer be fault tolerant",
+              "People without home computers or Internet access may be shut out of applying",
+              "The application site will need a new IP address"], answer: 2,
+    explain: "This is the digital divide. When a service goes online only, people without devices or reliable access, who are more often lower-income or rural residents, lose access to it." },
+];
+
+const L = ["A","B","C","D"];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const quiz = document.getElementById("quiz");
+let state = [];
+
+function build(){
+  state = QUESTIONS.map(() => null);
+  quiz.innerHTML = QUESTIONS.map((q,i) => `
+    <fieldset class="q" id="q${i}">
+      <legend class="qnum">Practice ${i+1}</legend>
+      <div class="prompt">${esc(q.prompt)}</div>
+      ${q.svg ? PRACTICE_SVG : ""}
+      <div class="opts">${q.options.map((o,j) => `
+        <label class="opt"><input type="radio" name="q${i}" value="${j}"><span><b>${L[j]}.</b> ${esc(o)}</span></label>`).join("")}
+      </div>
+      <div class="explain" hidden></div>
+    </fieldset>`).join("");
+  QUESTIONS.forEach((q,i) => {
+    document.querySelectorAll(`input[name=q${i}]`).forEach(inp => inp.addEventListener("change", () => check(i, +inp.value)));
+  });
+  updateScore();
+}
+
+function check(i, pick){
+  if (state[i] !== null) return;
+  const q = QUESTIONS[i], fs = document.getElementById("q"+i);
+  const right = pick === q.answer;
+  state[i] = right;
+  fs.classList.add("locked", right ? "right" : "wrong");
+  fs.querySelectorAll("input").forEach(inp => inp.disabled = true);
+  const opts = fs.querySelectorAll(".opt");
+  opts[q.answer].classList.add("correct");
+  if (!right) opts[pick].classList.add("picked-wrong");
+  const ex = fs.querySelector(".explain");
+  ex.innerHTML = `<b class="${right ? "ok" : "no"}">${right ? "Correct." : "Not quite. The answer is " + L[q.answer] + "."}</b> ${esc(q.explain)}`;
+  ex.hidden = false;
+  updateScore();
+}
+
+function updateScore(){
+  const done = state.filter(s => s !== null).length;
+  const right = state.filter(s => s === true).length;
+  document.getElementById("score").textContent = done ? `${right} of ${done} correct so far (${QUESTIONS.length} questions)` : "";
+}
+
+document.getElementById("reset").addEventListener("click", () => { build(); document.getElementById("practice").scrollIntoView({behavior:"smooth"}); });
+build();
+</script>
+</body>
+</html>
